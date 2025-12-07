@@ -1,0 +1,12 @@
+<input type="text" placeholder="Rechercher..." [(ngModel)]="searchKeyWord">
+<button (click)="rechercher()">Rechercher</button>
+<button (click)="trier()">Trier par note</button>
+<button (click)="afficherMoyenne()">Afficher moyenne</button>
+
+<ul>
+  <li *ngFor="let e of etudiants">
+    {{e.id}}
+    {{e.nom}}
+    {{e.note}}
+  </li>
+</ul>

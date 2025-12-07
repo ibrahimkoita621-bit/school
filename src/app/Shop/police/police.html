@@ -1,0 +1,7 @@
+<h2>La liste des polices</h2>
+
+<ul>
+    <li *ngFor="let p of polices"><a [routerLink]="['/police-detail', p.id]">
+        {{p.id}} {{p.nom}}
+    </a></li>
+</ul>

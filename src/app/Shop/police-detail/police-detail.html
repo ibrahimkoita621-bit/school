@@ -1,0 +1,12 @@
+<h2>les coordonnées d'un seule police</h2>
+<div *ngIf="police, else notFound">
+    <h3>{{police.id}}</h3>
+    <h3>{{police.nom}}</h3>
+    <h3>{{police.prenom}}</h3>
+    <h3>{{police.matricule}}</h3>
+    <h3>{{police.grade}}</h3>
+</div>
+
+<ng-template #notFound>
+    <P>pas de coordonnées</P>
+</ng-template>

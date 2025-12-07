@@ -1,0 +1,114 @@
+// Variables pour les couleurs
+$orange-principal: #FF8C00;
+$orange-clair: #FFA500;
+$orange-fonce: #FF4500;
+$noir: #000000;
+$gris-fonce: #333333;
+$blanc: #FFFFFF;
+
+// Mixin pour les transitions
+@mixin transition($property: all, $duration: 0.3s, $easing: ease-in-out) {
+    transition: $property $duration $easing;
+}
+
+// Style de la navigation
+nav {
+    background: linear-gradient(135deg, $noir 0%, $gris-fonce 100%);
+    padding: 1rem 0;
+    border-bottom: 3px solid $orange-principal;
+    box-shadow: 0 2px 10px rgba($noir, 0.3);
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+
+        li {
+            margin: 0;
+
+            a {
+                color: $blanc;
+                text-decoration: none;
+                padding: 0.8rem 1.5rem;
+                border: 2px solid transparent;
+                border-radius: 5px;
+                font-weight: 600;
+                font-size: 1.1rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                background: linear-gradient(45deg, $gris-fonce, $noir);
+                @include transition(all, 0.3s);
+
+                // Effet au survol
+                &:hover {
+                    color: $orange-principal;
+                    background: linear-gradient(45deg, $orange-principal, $noir);
+                    border-color: $orange-principal;
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 15px rgba($orange-principal, 0.4);
+                }
+
+                // Effet quand actif (clické)
+                &:active {
+                    transform: translateY(0);
+                    box-shadow: 0 2px 8px rgba($orange-principal, 0.3);
+                }
+
+                // Style pour les liens actifs (routerLinkActive)
+                &.active {
+                    background: linear-gradient(45deg, $orange-fonce, $orange-principal);
+                    color: $noir;
+                    border-color: $orange-clair;
+                    box-shadow: 0 0 20px rgba($orange-principal, 0.5);
+                }
+            }
+        }
+    }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+    nav {
+        ul {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+
+            li {
+                width: 80%;
+
+                a {
+                    display: block;
+                    text-align: center;
+                    padding: 1rem;
+                }
+            }
+        }
+    }
+}
+
+// Animation pour le chargement
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+nav ul li {
+    animation: fadeIn 0.5s ease-out forwards;
+    
+    // Délai d'animation pour chaque élément
+    @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.1}s;
+        }
+    }
+}
